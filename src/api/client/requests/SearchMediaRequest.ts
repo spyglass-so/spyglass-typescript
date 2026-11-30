@@ -55,6 +55,7 @@ export namespace SearchMediaRequest {
             MetaAd: "META_AD",
             Instagram: "INSTAGRAM",
             Tiktok: "TIKTOK",
+            GoogleAd: "GOOGLE_AD",
         } as const;
         export type Item = (typeof Item)[keyof typeof Item];
     }
