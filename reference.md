@@ -1108,8 +1108,7 @@ one you pick.
 | Field | Details |
 | --- | --- |
 | `igUsername` | Instagram handle. A leading `@` is ignored. |
-| `tagged` | Optional. `true` returns posts the account is tagged in. Omit it for the account's own posts. Cannot be combined with `postType=reels`. |
-| `postType` | Optional, Instagram only. `posts` (default) or `reels`. Cannot be combined with `tagged`. |
+| `postType` | Optional, Instagram only. `posts` (default) or `reels`. |
 | `includeTranscript` | Optional. `true` transcribes each video and returns `transcript`. Omit it or send `false` to skip transcription. The call takes longer. |
 | `limit` | Optional. Default 20, max 120. |
 | `sortBy` | Ignored. Posts are always most recent. |

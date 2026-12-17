@@ -12,13 +12,6 @@ import type * as spyglass from "../../../../index.js";
  * @example
  *     {
  *         igUsername: "nike",
- *         tagged: "true",
- *         limit: 20
- *     }
- *
- * @example
- *     {
- *         igUsername: "nike",
  *         postType: "reels",
  *         limit: 20
  *     }
@@ -38,13 +31,11 @@ import type * as spyglass from "../../../../index.js";
 export interface PostsAccountRequest {
     /** Instagram handle. Exactly one of igUsername, tiktokUsername, or facebookAdLibraryId. A leading @ is ignored. sortBy is ignored. */
     igUsername?: string;
-    /** TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored. Do not send tagged. */
+    /** TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored. */
     tiktokUsername?: string;
-    /** Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions. Do not send tagged. */
+    /** Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions. */
     facebookAdLibraryId?: string;
-    /** Only with igUsername. true returns posts the account is tagged in. Omit for the account’s own posts. */
-    tagged?: spyglass.PostsAccountRequestTagged;
-    /** Only with igUsername. posts (default) or reels. Cannot be combined with tagged. Rejected for other identifiers. */
+    /** Only with igUsername. posts (default) or reels. Rejected for other identifiers. */
     postType?: spyglass.PostsAccountRequestPostType;
     /** true transcribes each video and returns transcript. Omit or false to skip transcription. */
     includeTranscript?: spyglass.PostsAccountRequestIncludeTranscript;

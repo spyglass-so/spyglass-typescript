@@ -657,8 +657,7 @@ export class AccountClient {
      * | Field | Details |
      * | --- | --- |
      * | `igUsername` | Instagram handle. A leading `@` is ignored. |
-     * | `tagged` | Optional. `true` returns posts the account is tagged in. Omit it for the account's own posts. Cannot be combined with `postType=reels`. |
-     * | `postType` | Optional, Instagram only. `posts` (default) or `reels`. Cannot be combined with `tagged`. |
+     * | `postType` | Optional, Instagram only. `posts` (default) or `reels`. |
      * | `includeTranscript` | Optional. `true` transcribes each video and returns `transcript`. Omit it or send `false` to skip transcription. The call takes longer. |
      * | `limit` | Optional. Default 20, max 120. |
      * | `sortBy` | Ignored. Posts are always most recent. |
@@ -703,13 +702,6 @@ export class AccountClient {
      * @example
      *     await client.account.posts({
      *         igUsername: "nike",
-     *         tagged: "true",
-     *         limit: 20
-     *     })
-     *
-     * @example
-     *     await client.account.posts({
-     *         igUsername: "nike",
      *         postType: "reels",
      *         limit: 20
      *     })
@@ -737,13 +729,11 @@ export class AccountClient {
         request: spyglass.PostsAccountRequest = {},
         requestOptions?: AccountClient.RequestOptions,
     ): Promise<core.WithRawResponse<spyglass.PostsAccountResponse>> {
-        const { igUsername, tiktokUsername, facebookAdLibraryId, tagged, postType, includeTranscript, sortBy, limit } =
-            request;
+        const { igUsername, tiktokUsername, facebookAdLibraryId, postType, includeTranscript, sortBy, limit } = request;
         const _queryParams: Record<string, unknown> = {
             igUsername,
             tiktokUsername,
             facebookAdLibraryId,
-            tagged: tagged != null ? tagged : undefined,
             postType: postType != null ? postType : undefined,
             includeTranscript: includeTranscript != null ? includeTranscript : undefined,
             sortBy: sortBy != null ? sortBy : undefined,

@@ -1084,7 +1084,7 @@ describe("AccountClient", () => {
 
         const response = await client.account.posts({
             igUsername: "nike",
-            tagged: "true",
+            postType: "reels",
             limit: 20,
         });
         expect(response).toEqual(rawResponseBody);
@@ -1147,8 +1147,7 @@ describe("AccountClient", () => {
         server.mockEndpoint().get("/account/posts").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
         const response = await client.account.posts({
-            igUsername: "nike",
-            postType: "reels",
+            tiktokUsername: "nike",
             limit: 20,
         });
         expect(response).toEqual(rawResponseBody);
@@ -1211,76 +1210,13 @@ describe("AccountClient", () => {
         server.mockEndpoint().get("/account/posts").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
         const response = await client.account.posts({
-            tiktokUsername: "nike",
-            limit: 20,
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("posts (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Spyglass({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = {
-            count: 1,
-            media: [
-                {
-                    id: "3f9c2a51-8d4e-4b7a-9c1f-6e2d8a7b5c40",
-                    platformId: "C2xY9abcD1e",
-                    brand: {
-                        id: "e9cf96ee-7455-4b00-b692-80e2f923f79d",
-                        facebookAdLibraryId: "15087023444",
-                        name: "Nike",
-                        type: "BRAND",
-                        igUsername: "nike",
-                        igFollowers: 300000000,
-                        tiktokUsername: "nike",
-                        tiktokFollowers: 7000000,
-                        facebookUsername: "nike",
-                        thumbnailUrl: null,
-                        category: "Apparel & Accessories",
-                    },
-                    title: null,
-                    cta: null,
-                    landingPageUrl: null,
-                    type: "VIDEO",
-                    mediaType: "VIDEO",
-                    url: "https://www.instagram.com/reel/C2xY9abcD1e/",
-                    urls: [],
-                    thumbnailUrl: null,
-                    width: 1080,
-                    height: 1920,
-                    durationInSeconds: 30,
-                    platforms: ["INSTAGRAM"],
-                    hook: "You were built for this.",
-                    summary: "A runner pushes through the last mile of a marathon.",
-                    coreAngle: "Perseverance",
-                    targetPersona: "Distance runners",
-                    ugcCharacter: null,
-                    startAt: "2026-11-01T00:00:00.000Z",
-                    endAt: null,
-                    daysRun: null,
-                    categories: [],
-                    carouselCount: null,
-                    viewCount: 1200000,
-                    likeCount: 85000,
-                    commentCount: 1200,
-                    impressionPercentile: null,
-                    impressionsText: null,
-                },
-            ],
-        };
-
-        server.mockEndpoint().get("/account/posts").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
-
-        const response = await client.account.posts({
             facebookAdLibraryId: "15087023444",
             limit: 20,
         });
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("posts (6)", async () => {
+    test("posts (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new Spyglass({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -1293,7 +1229,7 @@ describe("AccountClient", () => {
         }).rejects.toThrow(spyglass.BadRequestError);
     });
 
-    test("posts (7)", async () => {
+    test("posts (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new Spyglass({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -1306,7 +1242,7 @@ describe("AccountClient", () => {
         }).rejects.toThrow(spyglass.UnauthorizedError);
     });
 
-    test("posts (8)", async () => {
+    test("posts (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new Spyglass({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -1319,7 +1255,7 @@ describe("AccountClient", () => {
         }).rejects.toThrow(spyglass.PaymentRequiredError);
     });
 
-    test("posts (9)", async () => {
+    test("posts (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new Spyglass({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -1332,7 +1268,7 @@ describe("AccountClient", () => {
         }).rejects.toThrow(spyglass.ForbiddenError);
     });
 
-    test("posts (10)", async () => {
+    test("posts (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new Spyglass({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -1345,7 +1281,7 @@ describe("AccountClient", () => {
         }).rejects.toThrow(spyglass.MethodNotAllowedError);
     });
 
-    test("posts (11)", async () => {
+    test("posts (10)", async () => {
         const server = mockServerPool.createServer();
         const client = new Spyglass({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -1358,7 +1294,7 @@ describe("AccountClient", () => {
         }).rejects.toThrow(spyglass.TooManyRequestsError);
     });
 
-    test("posts (12)", async () => {
+    test("posts (11)", async () => {
         const server = mockServerPool.createServer();
         const client = new Spyglass({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
